@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Tag de la release contenant lt360-pilote-pages-ifage-c29daa6.zip
+        description: Tag de la release contenant lt360-pilote-pages-ifage-58a26cc.zip
         required: true
         type: string
 
@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ARCHIVE_NAME: lt360-pilote-pages-ifage-c29daa6.zip
-  ARCHIVE_SHA256: 839e7691aaf8ba3cd759668cb0be7cc42e4f85ad215a5297b677d5dfefd7c1d6
+  ARCHIVE_NAME: lt360-pilote-pages-ifage-58a26cc.zip
+  ARCHIVE_SHA256: 5e2598bdacdeda40a3cd0e0a269bb93e12842de244aac5813f5cce4e3c9b2aa7
 
 jobs:
   prepare:
