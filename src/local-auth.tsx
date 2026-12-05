@@ -166,7 +166,7 @@ function LocalChat({ session, launch }: { session: Session; launch: RiseContext 
 function Unavailable({ children }: { children: string }) {
   return <div className="mt-4">
     <p role="alert">{children}</p>
-    <a href="/" className="mt-2 inline-block font-semibold text-primary underline">Accéder à mes cours</a>
+    <a href={base} className="mt-2 inline-block font-semibold text-primary underline">Accéder à mes cours</a>
   </div>;
 }
 
