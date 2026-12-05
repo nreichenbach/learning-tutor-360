@@ -44,6 +44,23 @@ Ouvrir [la boîte Mailpit locale](http://127.0.0.1:55424), suivre le lien, accep
 - La paire de messages et le résultat idempotent sont écrits dans la même transaction. Une erreur de génération ou d’écriture libère la réservation, avec expiration de secours à 30 secondes. Aucun score, aucune observation de maîtrise et aucune citation fabriquée ne sont enregistrés.
 - La fonction accepte l’origine `http://127.0.0.1:5173` et rejette un POST d’origine étrangère. Testée directement, elle rend 204 et l’origine exacte au préflight autorisé, puis 403 à un préflight étranger. Le Kong livré avec le CLI intercepte les préflights et remplace l’en-tête CORS par `*`. Le contrôle d’origine sur le POST reste actif dans la fonction. Ce comportement de la passerelle locale devra être revérifié avant tout autre hébergement.
 
+## Politique CORS de la passerelle locale
+
+Kong 2.8.1, fourni par le CLI du banc, répond par défaut aux prérequêtes de `/functions/v1/` avec une origine générique. La correction locale retire le plugin CORS du seul service `functions-v1`, qui dessert `tutor-chat` dans ce projet. La fonction traite alors les prérequêtes et les POST. Les routes Auth et REST et la transformation d’en-têtes restent en place.
+
+Après démarrage ou redémarrage du conteneur Kong, depuis la racine du dépôt :
+
+```bash
+node scripts/configure-kong-cors-local.mjs lt360-08b-local apply
+node --test scripts/test-kong-cors-local.mjs
+```
+
+Pour le banc de recette isolé, remplacer le nom de projet par `lt360-preprod-local`. Le script utilise le socket Unix Docker et l’Admin API à l’intérieur du seul conteneur Kong local. Il redémarre brièvement Kong pour repartir du fichier généré, puis charge et vérifie la configuration active. Le fichier généré reste intact. Réappliquer le réglage lorsque Kong repart de sa configuration d’origine, notamment après un reset.
+
+Les tests attendent `204` avec l’origine exacte, `POST`, les quatre en-têtes de requête autorisés et `Vary: Origin`. Une origine étrangère doit recevoir `403` sans `Access-Control-Allow-Origin`.
+
+Le retour arrière du réglage local utilise `node scripts/configure-kong-cors-local.mjs lt360-08b-local restore`. Il recharge la configuration d’origine de Kong et rétablit aussi son comportement générique. Après vérification, réappliquer la correction avant une recette CORS supplémentaire. Le contrôle sur la passerelle de préproduction reste à exécuter après autorisation.
+
 ## Recette réellement exécutée
 
 Après un reset local, exécuter les tests avant de produire des conversations manuelles. Les assertions du lot 08B comparent certaines lignes aux valeurs exactes de la fixture initiale.
