@@ -44,3 +44,19 @@ npm run test:e2e
 - `src/contracts.ts`, `src/router.ts`, `src/tools.ts` — cinq interfaces de lecture, sélection par intention, validation des entrées et vérification des sources fictives.
 - `src/fixtures.ts`, `src/pedagogy.ts`, `src/tutor.ts` — données inventées, six modes, douze stratégies et génération déterministe.
 - [Audit des ressources](docs/AUDIT-LT360-08A.md), [rapport d’exécution](docs/TESTS-LT360-08A.md) et [plan des prochains lots](docs/PLAN-LOTS-SUIVANTS.md).
+
+## Banc Supabase local · LT360-08B
+
+Le banc SQL et Auth se lance indépendamment du tuteur. Il utilise le CLI verrouillé dans `package-lock.json`, Docker Desktop, PostgreSQL 17 et quatre comptes fictifs. Voir [l’installation, la recette et le retour arrière](docs/SUPABASE-LT360-08B.md).
+
+## Invitation et tuteur authentifié · LT360-08C
+
+Le mode Auth est facultatif et réservé au banc local. Le tuteur conserve son mode hors ligne par défaut. Voir [le démarrage, l’invitation et la recette](docs/TUTOR-CHAT-LT360-08C.md).
+
+## Recette documentaire locale · LT360-08D
+
+`npx --no-install vitest run tests/recette-documentaire.test.ts` compare les deux tailles de recherche et vérifie les inventaires et citations fictifs. Le [rapport LT360-08D](docs/RECETTE-V04-LT360-08D.md) décrit la méthode, le rapprochement des traces historiques et les conditions de validation sur V0.4.
+
+## Lien contextualisé Rise 360 · LT360-08E
+
+Le parcours local « lien Rise → connexion → module autorisé → tuteur » est reproductible sans compte Rise. Voir [la recette, la mise en service et le retour arrière](docs/RISE-LT360-08E.md).

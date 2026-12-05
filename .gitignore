@@ -52,3 +52,15 @@ supabase/.branches/
 !supabase/migrations/*.sql
 *seed*.sql
 *index_result*.sql
+
+# SQL inventé et versionné du banc LT360-08B
+!supabase/fixtures/demo.sql
+!supabase/tests/*.sql
+!supabase/rollback/*.sql
+
+# État local du CLI Supabase
+/supabase/.local/
+
+!supabase/fixtures/chat.sql
+
+!supabase/fixtures/rise.sql

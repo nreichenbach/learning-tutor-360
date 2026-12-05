@@ -1,0 +1,313 @@
+{
+  "corpus": "fixtures-08D-v1",
+  "ranking": "recouvrement-lexical-v1",
+  "generation": "extractive-simulée",
+  "contextLimit": 6,
+  "top5": {
+    "cases": 7,
+    "rawHits": 5,
+    "contextHits": 5,
+    "mrr": 0.7142857142857143,
+    "validatedCitations": 15,
+    "citationsOfExpectedSource": 5,
+    "rows": [
+      {
+        "id": "GEN-04",
+        "historical": "RAG-04",
+        "target": "SIM-DOC-1",
+        "rawRank": null,
+        "rawIds": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5"
+        ],
+        "contextIds": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5"
+        ],
+        "targetInContext": false,
+        "citations": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5"
+        ]
+      },
+      {
+        "id": "GEN-05",
+        "historical": "RAG-05",
+        "target": "SIM-DOC-2",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-2"
+        ],
+        "contextIds": [
+          "SIM-DOC-2"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-2"
+        ]
+      },
+      {
+        "id": "GEN-06",
+        "historical": "RAG-06",
+        "target": "SIM-DOC-3",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-3"
+        ],
+        "contextIds": [
+          "SIM-DOC-3"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-3"
+        ]
+      },
+      {
+        "id": "GEN-07",
+        "historical": "RAG-07",
+        "target": "SIM-DOC-4",
+        "rawRank": null,
+        "rawIds": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12"
+        ],
+        "contextIds": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12"
+        ],
+        "targetInContext": false,
+        "citations": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12"
+        ]
+      },
+      {
+        "id": "GEN-08",
+        "historical": "RAG-08",
+        "target": "SIM-DOC-5",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-5"
+        ],
+        "contextIds": [
+          "SIM-DOC-5"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-5"
+        ]
+      },
+      {
+        "id": "GEN-09",
+        "historical": "RAG-09",
+        "target": "SIM-DOC-6",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-6"
+        ],
+        "contextIds": [
+          "SIM-DOC-6"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-6"
+        ]
+      },
+      {
+        "id": "GEN-10",
+        "historical": "RAG-10",
+        "target": "SIM-DOC-7",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-7"
+        ],
+        "contextIds": [
+          "SIM-DOC-7"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-7"
+        ]
+      }
+    ]
+  },
+  "top10": {
+    "cases": 7,
+    "rawHits": 7,
+    "contextHits": 6,
+    "mrr": 0.7559523809523808,
+    "validatedCitations": 17,
+    "citationsOfExpectedSource": 6,
+    "rows": [
+      {
+        "id": "GEN-04",
+        "historical": "RAG-04",
+        "target": "SIM-DOC-1",
+        "rawRank": 8,
+        "rawIds": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5",
+          "SIM-DISTRACTEUR-6",
+          "SIM-DISTRACTEUR-7",
+          "SIM-DOC-1"
+        ],
+        "contextIds": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5",
+          "SIM-DISTRACTEUR-6"
+        ],
+        "targetInContext": false,
+        "citations": [
+          "SIM-DISTRACTEUR-1",
+          "SIM-DISTRACTEUR-2",
+          "SIM-DISTRACTEUR-3",
+          "SIM-DISTRACTEUR-4",
+          "SIM-DISTRACTEUR-5",
+          "SIM-DISTRACTEUR-6"
+        ]
+      },
+      {
+        "id": "GEN-05",
+        "historical": "RAG-05",
+        "target": "SIM-DOC-2",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-2"
+        ],
+        "contextIds": [
+          "SIM-DOC-2"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-2"
+        ]
+      },
+      {
+        "id": "GEN-06",
+        "historical": "RAG-06",
+        "target": "SIM-DOC-3",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-3"
+        ],
+        "contextIds": [
+          "SIM-DOC-3"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-3"
+        ]
+      },
+      {
+        "id": "GEN-07",
+        "historical": "RAG-07",
+        "target": "SIM-DOC-4",
+        "rawRank": 6,
+        "rawIds": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12",
+          "SIM-DOC-4"
+        ],
+        "contextIds": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12",
+          "SIM-DOC-4"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DISTRACTEUR-8",
+          "SIM-DISTRACTEUR-9",
+          "SIM-DISTRACTEUR-10",
+          "SIM-DISTRACTEUR-11",
+          "SIM-DISTRACTEUR-12",
+          "SIM-DOC-4"
+        ]
+      },
+      {
+        "id": "GEN-08",
+        "historical": "RAG-08",
+        "target": "SIM-DOC-5",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-5"
+        ],
+        "contextIds": [
+          "SIM-DOC-5"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-5"
+        ]
+      },
+      {
+        "id": "GEN-09",
+        "historical": "RAG-09",
+        "target": "SIM-DOC-6",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-6"
+        ],
+        "contextIds": [
+          "SIM-DOC-6"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-6"
+        ]
+      },
+      {
+        "id": "GEN-10",
+        "historical": "RAG-10",
+        "target": "SIM-DOC-7",
+        "rawRank": 1,
+        "rawIds": [
+          "SIM-DOC-7"
+        ],
+        "contextIds": [
+          "SIM-DOC-7"
+        ],
+        "targetInContext": true,
+        "citations": [
+          "SIM-DOC-7"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "modules": 10,
+    "minutes": 1080,
+    "competencies": 26,
+    "objectives": 48,
+    "objectivesM3": 6
+  }
+}

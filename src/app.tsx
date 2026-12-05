@@ -11,6 +11,7 @@ import { modes, strategies } from "./pedagogy";
 import { readProgress, respond } from "./tutor";
 import type { Reply } from "./tutor";
 import { isModule } from "./tools";
+import { readRiseContext } from "./rise-context";
 
 type Profile = keyof typeof profiles;
 const profileLabels: Record<Profile, string> = {
@@ -22,9 +23,8 @@ type Turn = { message: string; reply: Reply };
 type Draft = { turns: Turn[]; message: string };
 
 function suggestedModule(): ModuleId {
-  const params = new URLSearchParams(window.location.search);
-  const module = params.get("module");
-  return params.get("course") === "IFAGE-FDF-N1" && isModule(module) ? module : "M2";
+  const context = readRiseContext(window.location.pathname, window.location.search);
+  return context.kind === "linked" && context.courseId === "IFAGE-FDF-N1" ? context.moduleId : "M2";
 }
 
 export function App() {
