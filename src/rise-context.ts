@@ -1,6 +1,14 @@
 import { moduleIds } from "./contracts";
 import type { ModuleId } from "./contracts";
 
+export function routeWithinBase(pathname: string, base: string): string {
+  return pathname.startsWith(base) ? "/" + pathname.slice(base.length).replace(/\/$/, "") : "";
+}
+
+export function readInviteToken(pathname: string, search: string): string | null {
+  return pathname === "/invitation" ? new URLSearchParams(search).get("token_hash") : null;
+}
+
 export type RiseContext =
   | { kind: "standard" }
   | { kind: "invalid" }

@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import { Button } from "./components/ui/button";
 import { modes } from "./pedagogy";
 import { authConfig } from "./auth-settings";
-import { readRiseContext, selectAuthorizedId } from "./rise-context";
+import { readInviteToken, readRiseContext, routeWithinBase, selectAuthorizedId } from "./rise-context";
 import type { RiseContext } from "./rise-context";
 
 const client = "api" in authConfig ? createClient(authConfig.api, authConfig.publicKey, {
@@ -19,29 +19,31 @@ const errors: Record<string, string> = {
   session_invalide: "Votre session a expiré. Reconnectez-vous.",
 };
 
+const base = import.meta.env.BASE_URL;
+const invitationPath = base + "invitation/";
 export function AuthApp() {
-  const [launch] = useState(() => readRiseContext(window.location.pathname, window.location.search));
+  const [route] = useState(() => routeWithinBase(window.location.pathname, base));
+  const isInvitation = route === "/invitation";
+  const [launch] = useState(() => readRiseContext(route, window.location.search));
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
-  const [invite, setInvite] = useState(() => window.location.pathname === "/invitation"
-    ? new URLSearchParams(window.location.search).get("token_hash")
-    : null);
-  const [setPassword, setSetPassword] = useState(() => window.location.pathname === "/invitation");
+  const [invite, setInvite] = useState(() => readInviteToken(route, window.location.search));
+  const [setPassword, setSetPassword] = useState(() => isInvitation);
   const mustSetPassword = Boolean(session && setPassword);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!client) return;
-    if (window.location.pathname === "/invitation" && window.location.search) {
-      window.history.replaceState(null, "", "/invitation");
+    if (isInvitation && window.location.search) {
+      window.history.replaceState(null, "", invitationPath);
     }
     const { data } = client.auth.onAuthStateChange((_event, current) => {
       setSession(current);
       setReady(true);
     });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [isInvitation]);
 
   async function authenticate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,20 +57,20 @@ export function AuthApp() {
         const result = await client.auth.verifyOtp({ token_hash: invite, type: "invite" });
         if (result.error) throw new Error("Cette invitation est invalide ou a déjà été utilisée.");
         setSetPassword(true);
-        window.history.replaceState(null, "", "/invitation");
+        window.history.replaceState(null, "", invitationPath);
         setInvite(null);
       } else if (mustSetPassword) {
         const result = await client.auth.updateUser({ password });
         if (result.error) throw new Error("Le mot de passe n’a pas pu être enregistré.");
         setSetPassword(false);
-        window.history.replaceState(null, "", "/");
+        window.history.replaceState(null, "", base);
       } else {
         const { error: authError } = await client.auth.signInWithPassword({
           email: String(form.get("email") ?? "").trim(), password,
         });
         if (authError) throw new Error("Connexion refusée. Vérifiez les identifiants du compte invité.");
         setSetPassword(false);
-        if (window.location.pathname === "/invitation") window.history.replaceState(null, "", "/");
+        if (isInvitation) window.history.replaceState(null, "", base);
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Connexion indisponible.");

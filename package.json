@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:e2e": "npm run build && playwright test",
-    "build:pilot": "tsc --noEmit && vite build --mode pilot"
+    "build:pilot": "tsc --noEmit && vite build --mode pilot",
+    "build:pages": "tsc --noEmit && vite build --mode pilot --base /learning-tutor-360/"
   },
   "type": "module",
   "engines": {
