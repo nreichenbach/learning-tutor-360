@@ -131,18 +131,19 @@ function LocalChat({ session, launch }: { session: Session; launch: RiseContext 
     if (!client || launch.kind === "invalid") return;
     const controller = new AbortController();
     const enrolled = client.from("enrollments").select("course:courses!inner(id,title)")
-      .eq("role", "learner").eq("active", true).order("course_id");
+      .eq("role", "learner").eq("active", true).order("course_id")
+      .setHeader("Authorization", `Bearer ${session.access_token}`);
     const eligible = authConfig.kind === "pilot" ? enrolled.eq("course_id", authConfig.course) : enrolled;
     void eligible
       .returns<{ course: Course }[]>().abortSignal(controller.signal).then(({ data, error }) => {
       if (controller.signal.aborted) return;
-      if (error) setError("Impossible de lire les cours autorisés.");
+      setError(error ? "Impossible de lire les cours autorisés." : "");
       const available = data?.map(({ course }) => course) ?? [];
       setCourses(available);
       setCourse(selectAuthorizedId(available, linkedCourse));
     });
     return () => controller.abort();
-  }, [launch.kind, linkedCourse]);
+  }, [launch.kind, linkedCourse, session.access_token]);
 
   return <section className="panel simple-panel">
     <h1>Mon tuteur pédagogique</h1>
@@ -178,14 +179,15 @@ function CourseChat({ session, course, linkedModule }: { session: Session; cours
     if (!client) return;
     const controller = new AbortController();
     void client.from("modules").select("id,title").eq("course_id", course)
-      .order("position").abortSignal(controller.signal).then(({ data, error }) => {
+      .order("position").setHeader("Authorization", `Bearer ${session.access_token}`)
+      .abortSignal(controller.signal).then(({ data, error }) => {
       if (controller.signal.aborted) return;
-      if (error) setError("Impossible de lire les modules autorisés.");
+      setError(error ? "Impossible de lire les modules autorisés." : "");
       setModules(data ?? []);
       setModule(selectAuthorizedId(data ?? [], linkedModule));
     });
     return () => controller.abort();
-  }, [course, linkedModule]);
+  }, [course, linkedModule, session.access_token]);
 
   if (error) return <p className="mt-4" role="alert">{error}</p>;
   if (!modules) return <p className="mt-4" role="status">Chargement des modules…</p>;
