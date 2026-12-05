@@ -11,7 +11,7 @@ export function readAuthConfig(env: PublicConfig, origin: string): AuthConfig {
       const api = new URL(env.pilotApi ?? "");
       if (api.protocol !== "https:" || api.origin !== env.pilotApi ||
         !origin.startsWith("https://") || !env.course || !/^[A-Z0-9-]{1,40}$/.test(env.course) ||
-        env.course.startsWith("SIM-") || !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(env.pilotKey ?? "")) {
+        (env.course.startsWith("SIM-") && env.course !== "SIM-01") || !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(env.pilotKey ?? "")) {
         return { kind: "unavailable" };
       }
       return { kind: "pilot", api: api.origin, publicKey: env.pilotKey!, course: env.course };

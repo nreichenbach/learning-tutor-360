@@ -44,7 +44,7 @@ export function readConfig(env: Env): Config | null {
   const openaiKey = env("OPENAI_API_KEY");
   const model = env("OPENAI_MODEL");
   if (mode !== "pilot" || api !== approvedApi || !httpsOrigin(api) ||
-    !course || !/^[A-Z0-9-]{1,40}$/.test(course) || course.startsWith("SIM-") ||
+    !course || !/^[A-Z0-9-]{1,40}$/.test(course) || (course.startsWith("SIM-") && course !== "SIM-01") ||
     !origins.length || origins.some((origin) => !httpsOrigin(origin)) || !openaiKey || !model ||
     !/^[a-zA-Z0-9._:-]{1,100}$/.test(model)) return null;
   return { api, publicKey, serverKey, origins, mode, course, openaiKey, model };

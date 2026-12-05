@@ -23,7 +23,7 @@ L’empreinte de référence est contrôlée dans le registre. L’API de recher
 | Base et contenu privé | Confirmer le cours, l’agent et la version de politique, le registre V0.4 approuvé, les objectifs ACT, les instructions et stratégies. Provisionner les inscriptions et autorisations individuelles selon le processus approuvé. |
 | Auth, hébergement et Rise/LMS | Activer seulement les accès sur invitation, désactiver les inscriptions publiques et anonymes, paramétrer le lien d’invitation vers `/invitation?token_hash=…`, vérifier `/tutor` et `/invitation` sur l’hébergeur. Utiliser le lien Rise vers le domaine définitif une fois autorisé. |
 
-Les clés de serveur et fournisseur restent dans le canal de secrets approuvé. Ne pas configurer ce mode avec les fixtures `SIM-*`. L’accès au fournisseur dépend de la politique de traitement validée et des plafonds approuvés sur la cible. Les accès temporaires, le rôle Auth et le registre doivent être vérifiés avant d’autoriser les premières requêtes.
+Les clés de serveur et fournisseur restent dans le canal de secrets approuvé. Le cours pilote `SIM-01` est la seule exception au préfixe réservé `SIM-`. Il doit correspondre à un cours dont la version en base diffère de `fixture`. Les contrôles SQL de consentement, de périmètre et d’activation restent requis. L’accès au fournisseur dépend de la politique de traitement validée et des plafonds approuvés sur la cible. Les accès temporaires, le rôle Auth et le registre doivent être vérifiés avant d’autoriser les premières requêtes.
 
 ## Production du build et vérifications
 

@@ -38,6 +38,14 @@ describe("Garde-fous de configuration", () => {
     }
   });
 
+  it("autorise SIM-01 comme unique exception au préfixe réservé", () => {
+    const pilotEnv = { ...env, LT360_PILOT_COURSE_ID: "SIM-01" };
+    expect(readConfig((key) => pilotEnv[key as keyof typeof pilotEnv])).toMatchObject({ mode: "pilot", course: "SIM-01" });
+    const config = { mode: "pilot", pilotApi: api, course: "SIM-01", pilotKey: "sb_publishable_factice" };
+    expect(readAuthConfig(config, ui)).toMatchObject({ kind: "pilot", course: "SIM-01" });
+    expect(readAuthConfig({ ...config, course: "SIM-A" }, ui)).toEqual({ kind: "unavailable" });
+  });
+
   it("un frontend pilote incomplet reste indisponible et n’accepte qu’une clé publique", () => {
     expect(readAuthConfig({}, "http://127.0.0.1:5173")).toEqual({ kind: "offline" });
     expect(readAuthConfig({ mode: "pilot", pilotApi: api, course: "ATELIER-TEST", pilotKey: "sb_secret_factice" }, ui)).toEqual({ kind: "unavailable" });

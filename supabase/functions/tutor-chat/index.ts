@@ -150,7 +150,11 @@ Deno.serve(async (request: Request) => {
   };
   function stateResponse(data: Record<string, unknown>) {
     switch (data.state) {
-      case "termine": return send(200, data.response);
+      case "termine":
+        if (config?.mode === "pilot" && asRecord(data.response).simulation !== false) {
+          return fail(403, "contexte_interdit");
+        }
+        return send(200, data.response);
       case "interdit": return fail(403, "contexte_interdit");
       case "contexte_invalide": return fail(400, "contexte_invalide");
       case "conflit": return fail(409, "conflit_idempotence");
