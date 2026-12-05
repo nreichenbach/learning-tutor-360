@@ -79,6 +79,9 @@ describe("Pilote sans réseau", () => {
     expect(rpc).toHaveBeenCalledWith("lt_pilot_source", { p_file: "file-fixture", p_course: fixture.course_id });
     expect(fetcher.mock.calls[1]?.[0]).toBe("https://api.openai.com/v1/responses");
     const request = JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body));
+    expect(request.instructions).toContain("courts paragraphes");
+    expect(request.instructions).toContain("puces Markdown");
+    expect(request.instructions).toContain("**gras**");
     expect(request.store).toBe(false);
     expect(request.input).not.toContain("fictif@example.invalid");
     expect(reply.sources).toEqual([citation]);

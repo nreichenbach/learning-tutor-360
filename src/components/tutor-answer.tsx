@@ -31,13 +31,18 @@ function blocksFrom(text: string) {
   return blocks;
 }
 
-function emphasized(text: string, highlightDuration = false) {
+function emphasized(text: string) {
   return text.split(/(\*\*[^*\n]+\*\*)/).map((part, index) => {
     if (index % 2) return <strong key={index}>{part.slice(2, -2)}</strong>;
-    if (!highlightDuration) return part;
     return <Fragment key={index}>{part.split(/(\b\d+(?:[.,]\d+)?\s+(?:minutes?|min)\b)/i)
       .map((value, position) => position % 2 ? <strong key={position}>{value}</strong> : value)}</Fragment>;
   });
+}
+
+function structuredLine(line: string) {
+  const separator = line.indexOf(" · ");
+  if (separator < 0 || separator > 20 || line.includes("**")) return emphasized(line);
+  return <><strong>{line.slice(0, separator)}</strong>{emphasized(line.slice(separator))}</>;
 }
 
 export function TutorAnswer({ text, lines }: { text: string; lines: readonly string[] }) {
@@ -49,6 +54,6 @@ export function TutorAnswer({ text, lines }: { text: string; lines: readonly str
       if (block.kind === "numbered") return <ol key={index} start={block.start}>{items}</ol>;
       return <ul key={index}>{items}</ul>;
     })}
-    {lines.length > 0 && <ul>{lines.map((line, position) => <li key={position}>{emphasized(line, true)}</li>)}</ul>}
+    {lines.length > 0 && <ul>{lines.map((line, position) => <li key={position}>{structuredLine(line)}</li>)}</ul>}
   </div>;
 }
