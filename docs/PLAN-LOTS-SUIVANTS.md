@@ -1,0 +1,14 @@
+# Réalisation après LT360-08A
+
+Ce plan s’arrête avant toute action distante. Les identifiants de lots ci-dessous sont proposés.
+
+| Lot | Réalisation | Critère de passage |
+|---|---|---|
+| LT360-08B · infrastructure locale | Observer les différences entre le kit LT360-06 et l’état documentaire V0.4. Préparer un projet Supabase CLI/Docker isolé avec un seed fictif et les migrations générées par la CLI. Concevoir le catalogue privé des objectifs ACT, la résolution service-only des citations, les écritures atomiques et l’idempotence. | Migrations locales reproductibles, RLS testée entre deux personnes et un compte sans inscription, zéro droit d’écriture client, rollback testé localement. |
+| LT360-08C · authentification et backend | Auth sur invitation, validation serveur de l’identité, cours et agent actifs, inscription, cohérence des identifiants, requête stricte, CORS, quotas et journal minimal. Préparer l’adaptateur Responses API avec sortie validée contre le contrat, délais et reprises. Vérifier la documentation Supabase et OpenAI avant implémentation. | Contrats vérifiés en local avec services simulés. Vérification des données candidates, isolation, idempotence et erreurs. Autorisation distincte pour tout appel fournisseur. |
+| LT360-08D · recette documentaire | Avec autorisation, évaluer en lecture seule le registre et la recherche V0.4 en comparant top 5 et top 10. Vérifier les extraits, les références et les limites du corpus avant tout envoi au modèle. Évaluer génération dans un banc de test isolé avec requêtes fictives et revue humaine. | 10 cas LT360-02, 14 cas RAG initiaux et 24 scénarios OPT-06 tracés. Couverture exhaustive structurée, 100 % des citations vérifiables, zéro échec critique. Seuil pédagogique à confirmer avec l’équipe. |
+| LT360-08E · Rise et mise en service | Tester le lien nouvel onglet, la connexion, les redirections, le clavier et les appareils mobiles. Valider confidentialité, conservation, coûts, hébergement, procédures et fil rouge publié. Préparer configuration, retrait et rétablissement. | Recette humaine et autorisations formelles avant déploiement et activation. |
+
+## Staging et retour arrière du corpus
+
+Après approbation éditoriale des sept fiches et autorisation de transfert distincte, préparer un index de staging complet avec 86 fiches V0.4 inchangées et les sept révisions approuvées. Confirmer les sources de SUP-018, les 93 associations et les empreintes. Comparer le retrieval et les réponses sous paramètres constants. Préparer une mutation atomique du registre et de la configuration serveur, puis un retour à l’ancienne paire registre/index avec contrôle des états. Conserver l’ancien index selon la politique de rétention validée. Maintenir cours et agent désactivés jusqu’à une autorisation explicite de mise en service.

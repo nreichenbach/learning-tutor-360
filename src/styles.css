@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0c7d86;
+  --color-accent: #992b79;
+  --color-ink: #132e34;
+  --color-muted: #4e666d;
+  --color-surface: #edf7f6;
+  --color-line: #d5e2e3;
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+@layer base {
+  body { @apply m-0 bg-[#f5f8f9] font-sans text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-3 outline-accent; }
+  h1 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+  h2 { @apply text-lg font-bold; }
+  h3 { @apply text-lg font-semibold; }
+  button:enabled, select, summary { @apply cursor-pointer; }
+  button:disabled, select:disabled { @apply cursor-not-allowed; }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
+  .topbar { @apply border-b border-line bg-white; }
+  .topbar-inner { @apply flex min-h-18 flex-wrap items-center justify-between gap-3 py-3; }
+  .brand { @apply flex items-center gap-3 text-lg font-semibold tracking-tight; }
+  .brand strong { @apply text-primary; }
+  .brand-icon { @apply grid size-10 place-items-center rounded-xl bg-primary text-white; }
+  .header-controls, .button-row { @apply flex flex-wrap items-center gap-2; }
+  .simulation { @apply inline-flex items-center gap-1.5 rounded-full border border-[#ead2e4] bg-[#fcf1f9] px-3 py-1 text-xs font-bold text-accent; }
+  .select { @apply min-h-11 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink; }
+  .main { @apply py-7 sm:py-10; }
+  .participant-intro { @apply mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8; }
+  .eyebrow { @apply mb-2 inline-flex items-center gap-2 text-sm font-bold text-primary; }
+  .intro-copy { @apply mt-2 text-sm leading-relaxed text-muted sm:text-base; }
+  .view-nav { @apply flex flex-wrap gap-2; }
+  .workspace { @apply grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]; }
+  .panel { @apply rounded-2xl border border-line bg-white shadow-[0_3px_16px_#17444c09]; }
+  .sidebar { @apply p-4 sm:p-5; }
+  .field-label, .composer label { @apply block text-sm font-bold; }
+  .module-select { @apply mt-2 mb-6 w-full; }
+  .mode-list { @apply mt-3 grid grid-cols-1 gap-1 min-[480px]:grid-cols-2 lg:grid-cols-1; }
+  .mode-option { @apply flex min-h-12 items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-2 text-left text-sm font-semibold hover:bg-surface; }
+  .mode-option[aria-pressed="true"] { @apply border-[#b7d8d7] bg-surface text-[#086970]; }
+  .mode-option svg { @apply shrink-0; }
+  .mode-option small { @apply ml-auto text-xs text-muted; }
+  .chat { @apply min-w-0; }
+  .chat-header { @apply flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6; }
+  .chat-header p { @apply text-xs font-semibold text-muted; }
+  .mode-icon { @apply grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-primary; }
+  .transcript { @apply min-h-72 max-h-[55vh] overflow-y-auto px-4 py-5 sm:px-6; overflow-anchor: auto; }
+  .welcome { @apply flex min-h-61 flex-col items-center justify-center gap-3 text-center; }
+  .welcome > svg { @apply text-primary; }
+  .welcome p { @apply text-sm text-muted; }
+  .turn { @apply mb-5 grid gap-3 break-words text-sm leading-relaxed; }
+  .user-message { @apply ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl bg-primary px-4 py-2.5 text-white; overflow-wrap: anywhere; }
+  .tutor-message { @apply w-fit max-w-full rounded-2xl bg-surface px-4 py-3; }
+  .tutor-message ul { @apply ml-4 mt-2 list-disc space-y-1; }
+  .tutor-message details { @apply mt-3 text-sm; }
+  .strategy, .waiting { @apply mt-3 text-xs font-semibold text-muted; }
+  .composer { @apply border-t border-line px-4 py-4 sm:px-6; }
+  .composer textarea { @apply mt-2 block w-full resize-y rounded-xl border border-[#a3babd] bg-[#fbfdfd] px-3 py-2 text-sm; }
+  .composer-actions { @apply mt-2 flex flex-wrap items-center justify-between gap-2; }
+  .composer small { @apply text-xs text-muted; }
+  .composer [role="alert"] { @apply mt-2 text-sm text-accent; }
+  .simple-panel { @apply p-5 sm:p-8; }
+  .simple-panel .button-row { @apply mt-4; }
+  .role-grid { @apply mt-6 grid gap-3 sm:grid-cols-2; }
+  .role-grid > *, .observation { @apply rounded-xl border border-line bg-surface p-4; }
+  .role-grid dt, .observation dt { @apply font-semibold; }
+  .role-grid dd, .role-grid p, .observation dd { @apply mt-1 text-sm text-muted; }
+  .observation { @apply mt-4; }
+  .observation dl { @apply my-3 grid gap-3 sm:grid-cols-2; }
+  .footer { @apply flex flex-wrap justify-between gap-2 pb-5 text-xs text-muted; }
+  .skip { @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-lg focus:bg-white focus:p-3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}

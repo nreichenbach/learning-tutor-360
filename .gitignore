@@ -1,0 +1,54 @@
+
+# Learning Tutor 360 - exclusions de sécurité
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+
+# Ressources et données privées
+private/
+data-private/
+secrets/
+fixtures-private/
+*.pem
+*.key
+*.zip
+*.docx
+*.xlsx
+*.jsonl
+*seed*.sql
+*index_result*.sql
+*upload_state*
+*approved_ids*
+
+# Fichiers locaux
+.DS_Store
+.venv/
+supabase/.temp/
+
+# Outils locaux, rapports et configurations privées
+.vite/
+playwright-report/
+test-results/
+supabase/.branches/
+*.local
+*.log
+*.p12
+*.pfx
+*.kdbx
+.npmrc
+**/server-config/
+**/corpus/
+**/reserve/
+**/institutionnel/
+**/knowledge_sources/
+*.pdf
+*.xls
+*.doc
+*.pptx
+*.sql
+!supabase/migrations/*.sql
+*seed*.sql
+*index_result*.sql
