@@ -60,3 +60,7 @@ Le mode Auth est facultatif et réservé au banc local. Le tuteur conserve son m
 ## Lien contextualisé Rise 360 · LT360-08E
 
 Le parcours local « lien Rise → connexion → module autorisé → tuteur » est reproductible sans compte Rise. Voir [la recette, la mise en service et le retour arrière](docs/RISE-LT360-08E.md).
+
+## Candidate du pilote
+
+La branche `candidate/pilote-lt360` prépare le mode pilote derrière une configuration explicite et des contrôles serveur. Voir [la fiche de la candidate](docs/CANDIDATE-PILOTE.md) pour le build, les paramètres à confirmer et le retour arrière.

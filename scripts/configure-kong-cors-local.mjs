@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const projectId = process.argv[2] ?? "lt360-08b-local";
 const action = process.argv[3] ?? "apply";
-assert.ok(["lt360-08b-local", "lt360-preprod-local"].includes(projectId), "Banc local LT360 inconnu.");
+assert.ok(["lt360-08b-local", "lt360-preprod-local", "lt360-candidate-local"].includes(projectId), "Banc local LT360 inconnu.");
 assert.ok(["apply", "restore"].includes(action), "Action attendue : apply ou restore.");
 
 const host = process.env.DOCKER_HOST || execFileSync(

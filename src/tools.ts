@@ -1,14 +1,9 @@
-import { moduleIds } from "./contracts";
-import type { ModuleId, Passage, ToolContext, ToolInputs, ToolName, ToolResult, Tools } from "./contracts";
+import { isModule, normalize } from "../supabase/functions/_shared/routing";
+export { isModule, normalize };
+import type { Passage, ToolContext, ToolInputs, ToolName, ToolResult, Tools } from "./contracts";
 import { competencies, conceptFixtures, modules, observations, reference, registry } from "./fixtures";
 import type { RegistryEntry } from "./fixtures";
 
-export function normalize(text: string) {
-  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[’']/g, " ");
-}
-export function isModule(value: unknown): value is ModuleId {
-  return moduleIds.some((id) => value === id);
-}
 export function permitted(context: ToolContext) {
   return context.courseId === "simulation" && context.role === "participant" &&
     (context.profile === "exemple-a" || context.profile === "exemple-b") &&

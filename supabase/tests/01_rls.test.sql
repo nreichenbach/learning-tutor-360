@@ -6,7 +6,7 @@ select no_plan();
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace
    where n.nspname='lt_private' and c.relkind='r' and c.relrowsecurity),
-  5::bigint, 'Les cinq tables privées ont RLS'
+  7::bigint, 'Les sept tables privées ont RLS'
 );
 select ok(
   (select bool_and(c.relrowsecurity and not has_table_privilege('anon', c.oid, 'SELECT')

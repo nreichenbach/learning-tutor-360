@@ -1,6 +1,6 @@
-export const moduleIds = ["M1", "M2", "M3", "M4", "P1", "M5", "M6", "M7", "M8", "P2"] as const;
-export type ModuleId = typeof moduleIds[number];
-export type Mode = "F01" | "F02" | "F03" | "F04" | "F05" | "F06";
+import type { ModuleId } from "../supabase/functions/_shared/routing";
+export { moduleIds } from "../supabase/functions/_shared/routing";
+export type { ModuleId, Mode } from "../supabase/functions/_shared/routing";
 export type Role = "participant" | "formateur" | "administrateur";
 export type Source = {
   id: string;

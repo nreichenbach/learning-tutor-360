@@ -4,16 +4,13 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Button } from "./components/ui/button";
 import { modes } from "./pedagogy";
+import { authConfig } from "./auth-settings";
 import { readRiseContext, selectAuthorizedId } from "./rise-context";
 import type { RiseContext } from "./rise-context";
 
-const localApi = "http://127.0.0.1:55421";
-const publicKey = import.meta.env.VITE_LT360_LOCAL_ANON_KEY;
-const client = publicKey && window.location.origin === "http://127.0.0.1:5173"
-  ? createClient(localApi, publicKey, { auth: { storage: window.sessionStorage, detectSessionInUrl: false } })
-  : null;
-
-export const localAuthEnabled = Boolean(client);
+const client = "api" in authConfig ? createClient(authConfig.api, authConfig.publicKey, {
+  auth: { storage: window.sessionStorage, detectSessionInUrl: false },
+}) : null;
 
 const errors: Record<string, string> = {
   contexte_interdit: "Ce cours ou cette conversation est indisponible pour votre compte.",
@@ -22,7 +19,7 @@ const errors: Record<string, string> = {
   session_invalide: "Votre session a expiré. Reconnectez-vous.",
 };
 
-export function LocalAuthApp() {
+export function AuthApp() {
   const [launch] = useState(() => readRiseContext(window.location.pathname, window.location.search));
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
@@ -85,7 +82,7 @@ export function LocalAuthApp() {
     <header className="topbar"><div className="shell topbar-inner">
       <strong className="brand">Learning Tutor 360</strong>
       <div className="header-controls">
-        <span className="simulation">Mode simulation</span>
+        {authConfig.kind === "local" && <span className="simulation">Mode simulation</span>}
         {session && <Button variant="outline" onClick={() => {
           void client?.auth.signOut({ scope: "local" }).then(({ error: logoutError }) => {
             if (logoutError) setError("La fermeture de session a échoué.");
@@ -119,7 +116,7 @@ export function LocalAuthApp() {
 }
 
 type Course = { id: string; title: string };
-type Turn = { message: string; answer: string };
+type Turn = { message: string; answer: string; lines: string[]; sources: { id: string; title: string; location: string }[] };
 type ChatRequest = { request_id: string; message: string; course_id: string; module_id: string; mode: string; conversation_id?: string };
 
 function LocalChat({ session, launch }: { session: Session; launch: RiseContext }) {
@@ -131,8 +128,10 @@ function LocalChat({ session, launch }: { session: Session; launch: RiseContext 
   useEffect(() => {
     if (!client || launch.kind === "invalid") return;
     const controller = new AbortController();
-    void client.from("enrollments").select("course:courses!inner(id,title)")
-      .eq("role", "learner").eq("active", true).order("course_id")
+    const enrolled = client.from("enrollments").select("course:courses!inner(id,title)")
+      .eq("role", "learner").eq("active", true).order("course_id");
+    const eligible = authConfig.kind === "pilot" ? enrolled.eq("course_id", authConfig.course) : enrolled;
+    void eligible
       .returns<{ course: Course }[]>().abortSignal(controller.signal).then(({ data, error }) => {
       if (controller.signal.aborted) return;
       if (error) setError("Impossible de lire les cours autorisés.");
@@ -212,15 +211,15 @@ function Conversation({ session, course, module }: { session: Session; course: s
 
   async function send(event: FormEvent) {
     event.preventDefault();
-    if (busy || !message.trim()) return;
+    if (busy || !message.trim() || !("api" in authConfig)) return;
     const request = retry ?? { request_id: crypto.randomUUID(), message: message.trim(),
       course_id: course, module_id: module, mode, ...(thread ? { conversation_id: thread } : {}) };
     setBusy(true);
     setRetry(request);
     setError("");
     try {
-      const response = await fetch(localApi + "/functions/v1/tutor-chat", {
-        method: "POST", headers: { apikey: publicKey, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+      const response = await fetch(authConfig.api + "/functions/v1/tutor-chat", {
+        method: "POST", headers: { apikey: authConfig.publicKey, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
         body: JSON.stringify(request), redirect: "error", signal: AbortSignal.timeout(16000),
       });
       const result = await response.json();
@@ -230,7 +229,7 @@ function Conversation({ session, course, module }: { session: Session; course: s
         return;
       }
       setThread(result.conversation_id);
-      setTurns((old) => [...old, { message: request.message, answer: result.reply.reponse }]);
+      setTurns((old) => [...old, { message: request.message, answer: result.reply.reponse, lines: result.reply.lines ?? [], sources: result.reply.sources ?? [] }]);
       setMessage("");
       setRetry(undefined);
     } catch {
@@ -249,7 +248,14 @@ function Conversation({ session, course, module }: { session: Session; course: s
     </label>
     <div className="transcript mt-3 min-h-24 rounded-xl bg-[#f5f8f9]" role="log" aria-label="Conversation">
       {turns.map((turn, index) => <article key={index} className="turn">
-        <p className="user-message">{turn.message}</p><p className="tutor-message">{turn.answer}</p>
+        <p className="user-message">{turn.message}</p>
+        <div className="tutor-message">
+          <p>{turn.answer}</p>
+          {turn.lines.length > 0 && <ul>{turn.lines.map((line, position) => <li key={position}>{line}</li>)}</ul>}
+          {turn.sources.length > 0 && <details><summary>Sources ({turn.sources.length})</summary>
+            <ul>{turn.sources.map((source) => <li key={source.id}>{source.id} · {source.title} · {source.location}</li>)}</ul>
+          </details>}
+        </div>
       </article>)}
     </div>
     <form className="composer px-0 sm:px-0" onSubmit={(event) => { void send(event); }}>
