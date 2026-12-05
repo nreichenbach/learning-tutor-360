@@ -1,0 +1,74 @@
+name: Publier le pilote LT360 sur GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Tag de la release contenant lt360-pilote-pages-86c117f.zip
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  ARCHIVE_NAME: lt360-pilote-pages-86c117f.zip
+  ARCHIVE_SHA256: 717a9ff7073e06be69b7b91ae4ed8d87fe291acaca2eafe780e934cfd1f4997b
+
+jobs:
+  prepare:
+    name: Vérifier et préparer le ZIP
+    if: github.repository == 'nreichenbach/learning-tutor-360'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Télécharger le ZIP de la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" \
+            --pattern "$ARCHIVE_NAME" --dir "$RUNNER_TEMP" -- "$RELEASE_TAG"
+
+      - name: Vérifier l’empreinte et extraire le ZIP
+        run: |
+          archive="$RUNNER_TEMP/$ARCHIVE_NAME"
+          actual_hash="$(sha256sum "$archive")"
+          if [[ "${actual_hash%% *}" != "$ARCHIVE_SHA256" ]]; then
+            echo "Empreinte SHA-256 incorrecte pour $ARCHIVE_NAME" >&2
+            exit 1
+          fi
+          unzip -tq "$archive"
+          mkdir "$RUNNER_TEMP/lt360-pages"
+          unzip -q "$archive" -d "$RUNNER_TEMP/lt360-pages"
+          for entry in index.html tutor/index.html invitation/index.html; do
+            test -s "$RUNNER_TEMP/lt360-pages/$entry"
+          done
+
+      - name: Vérifier la configuration Pages du dépôt
+        uses: actions/configure-pages@v5
+
+      - name: Préparer l’artefact Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/lt360-pages
+
+  deploy:
+    name: Déployer le pilote
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
