@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { TutorAnswer } from "./components/tutor-answer";
 import { Button } from "./components/ui/button";
 import { modes } from "./pedagogy";
 import { authConfig } from "./auth-settings";
@@ -254,8 +255,7 @@ function Conversation({ session, course, module }: { session: Session; course: s
       {turns.map((turn, index) => <article key={index} className="turn">
         <p className="user-message">{turn.message}</p>
         <div className="tutor-message">
-          <p>{turn.answer}</p>
-          {turn.lines.length > 0 && <ul>{turn.lines.map((line, position) => <li key={position}>{line}</li>)}</ul>}
+          <TutorAnswer text={turn.answer} lines={turn.lines} />
           {turn.sources.length > 0 && <details><summary>Sources ({turn.sources.length})</summary>
             <ul>{turn.sources.map((source) => <li key={source.id}>{source.id} · {source.title} · {source.location}</li>)}</ul>
           </details>}

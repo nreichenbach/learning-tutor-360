@@ -4,6 +4,7 @@ import {
   ArrowUpRight, BookOpen, Brain, ClipboardCheck, FlaskConical, GraduationCap,
   Layers3, Lightbulb, LogOut, MessageCircle, Send, ShieldCheck, Target, TrendingUp,
 } from "lucide-react";
+import { TutorAnswer } from "./components/tutor-answer";
 import { Button } from "./components/ui/button";
 import type { Mode, ModuleId, ToolContext } from "./contracts";
 import { fixtureContext, modules, profiles, registry } from "./fixtures";
@@ -172,8 +173,7 @@ function Participant({ context }: { context: ToolContext }) {
           </div> : session.turns.map((turn, index) => <article className="turn" key={index}>
             <p className="user-message"><span className="sr-only">Vous. </span>{turn.message}</p>
             <div className="tutor-message">
-              <p><span className="sr-only">Tuteur. </span>{turn.reply.text}</p>
-              {turn.reply.lines.length > 0 && <ul>{turn.reply.lines.map((line, i) => <li key={i}>{line}</li>)}</ul>}
+              <TutorAnswer text={turn.reply.text} lines={turn.reply.lines} />
               {turn.reply.sources.length > 0 && <details>
                 <summary>Sources fictives ({turn.reply.sources.length})</summary>
                 <ul>{turn.reply.sources.map((source, i) => <li key={`${source.id}-${i}`}>{source.id} · {source.title} · {source.location}</li>)}</ul>
